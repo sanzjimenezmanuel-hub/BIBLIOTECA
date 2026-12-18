@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#222}
+header{background:#fff;padding:18px 16px;border-bottom:1px solid #ddd;text-align:center}
+h1{margin:0 0 12px;font-size:1.5rem}
+#buscar{width:100%;max-width:520px;padding:10px 14px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+.layout{display:flex;gap:20px;max-width:1000px;margin:20px auto;padding:0 16px;align-items:flex-start}
+aside{width:260px;flex-shrink:0;background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:12px}
+main{flex:1;min-width:0}
+button{font:inherit;border:1px solid #bbb;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+button.primario{background:#2563eb;color:#fff;border-color:#2563eb}
+.acciones{display:flex;gap:6px;margin-bottom:10px}
+.acciones button{flex:1;font-size:.85rem}
+.nodo{display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.nodo:hover{background:#f0f2f6}
+.nodo.sel{background:#e0e9ff;font-weight:600}
+.nodo .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nodo .x{visibility:hidden;border:none;background:none;color:#a00;padding:0 4px}
+.nodo:hover .x{visibility:visible}
+.hijos{margin-left:16px;border-left:1px dashed #ccc;padding-left:4px}
+#ruta{color:#666;margin:0 0 8px}
+#etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{border-radius:999px;padding:3px 11px;font-size:.82rem}
+.tag.activa{background:#2563eb;color:#fff;border-color:#2563eb}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+li{background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:14px 16px;position:relative}
+li h2{margin:0 0 4px;font-size:1.05rem}
+li p{margin:4px 0;color:#555}
+li small{color:#888}
+li a{display:inline-block;margin-top:6px;color:#2563eb;font-weight:600;text-decoration:none}
+li .borrar{position:absolute;top:8px;right:8px;border:none;background:none;color:#a00}
+.mini{background:#eef2ff;color:#3446b5;border-radius:4px;padding:1px 7px;margin-right:4px;font-size:.78rem}
+.vacio{color:#888;text-align:center;padding:30px}
+dialog{border:none;border-radius:12px;padding:20px;width:min(420px,92vw);box-shadow:0 10px 40px #0004}
+dialog::backdrop{background:#0006}
+dialog h3{margin:0 0 10px}
+dialog label{display:block;margin:8px 0;font-size:.9rem;color:#444}
+dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:3px;padding:8px;font:inherit;border:1px solid #bbb;border-radius:6px}
+.botones{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.nota{color:#666;font-size:.85rem;margin:0 0 8px}
+@media(max-width:700px){.layout{flex-direction:column}aside{width:100%}}
+#auth{max-width:380px;margin:60px auto;background:#fff;border:1px solid #e2e2e2;border-radius:12px;padding:24px}
+#auth h2{margin:0 0 14px}
+#auth input{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px solid #bbb;border-radius:6px}
+#auth button{width:100%;margin-top:6px}
+#auth .cambio{background:none;border:none;color:#2563eb;margin-top:12px}
+#msg{margin-top:10px;font-size:.9rem;color:#a00}
+#msg.ok{color:#0a7a2f}
+.usuario{position:absolute;top:14px;right:16px;font-size:.85rem;color:#555;display:flex;gap:8px;align-items:center}
+header{position:relative}
+.hidden{display:none!important}

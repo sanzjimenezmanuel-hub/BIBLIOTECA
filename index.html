@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de documentos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📚 Biblioteca de documentos</h1>
+  <div id="usuario" class="usuario hidden"><span id="email"></span><button id="btnSalir">Salir</button></div>
+  <input id="buscar" type="search" placeholder="Buscar por título, descripción o etiqueta…">
+</header>
+
+<section id="auth" class="hidden">
+  <h2 id="authTitulo">Iniciar sesión</h2>
+  <form id="fAuth">
+    <input id="aEmail" type="email" placeholder="Correo electrónico" required autocomplete="email">
+    <input id="aPass" type="password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="current-password">
+    <button class="primario" id="aBoton">Entrar</button>
+  </form>
+  <button class="cambio" id="aCambio">¿No tienes cuenta? Regístrate</button>
+  <p id="msg"></p>
+</section>
+
+<div class="layout hidden" id="app">
+  <aside>
+    <div class="acciones">
+      <button id="btnCarpeta">+ Carpeta</button>
+      <button id="btnDoc" class="primario">+ Documento</button>
+    </div>
+    <div id="arbol"></div>
+  </aside>
+  <main>
+    <p id="ruta"></p>
+    <div id="etiquetas"></div>
+    <ul id="lista"></ul>
+  </main>
+</div>
+
+<dialog id="dlgCarpeta">
+  <form method="dialog" id="fCarpeta">
+    <h3>Nueva carpeta</h3>
+    <p id="dentroDe" class="nota"></p>
+    <input id="nombreCarpeta" placeholder="Nombre de la carpeta" required>
+    <div class="botones"><button type="button" data-cerrar>Cancelar</button><button class="primario">Crear</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgDoc">
+  <form method="dialog" id="fDoc">
+    <h3>Nuevo documento</h3>
+    <label>Título <input id="docTitulo" required></label>
+    <label>Descripción <textarea id="docDesc" rows="2"></textarea></label>
+    <label>Etiquetas (separadas por comas) <input id="docTags"></label>
+    <label>Carpeta <select id="docCarpeta"></select></label>
+    <label>Archivo <input id="docArchivo" type="file"></label>
+    <label>…o enlace <input id="docUrl" type="url" placeholder="https://"></label>
+    <div class="botones"><button type="button" data-cerrar>Cancelar</button><button class="primario" id="docGuardar">Guardar</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
